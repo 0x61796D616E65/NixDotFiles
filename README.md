@@ -6,6 +6,13 @@ A minimal, customized desktop environment built around NixOS, Hyprland, and Noct
 
 ## Screenshots
 
+![Home screen](screenshots/home1.png)
+
+![Home screen](screenshots/home2.png)
+
+![Home screen](screenshots/home3.png)
+
+![Home screen](screenshots/home4.png)
 
 ## Setup
 
@@ -60,7 +67,7 @@ mkdir -p ~/.config
 cp -r hypr noctalia foot zsh ~/.config/
 ```
 
-Exclude the `screenshots` and `wallpapers` directories.
+Exclude the `screenshots` directory.
 
 ### 5. Adjust system-specific settings
 
