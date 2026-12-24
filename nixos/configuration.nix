@@ -109,6 +109,22 @@ in
     shell = pkgs.zsh;
   };
 
+  # --------------------------------------------------
+  # Git
+  # --------------------------------------------------
+
+  programs.git = {
+  enable = true;
+  config = {
+    user.name = "Aymane";
+    user.email = "aaymane@proton.me";
+    init.defaultBranch = "main";
+    url."git@github.com:".insteadOf = "https://github.com/";
+  };
+};
+
+  programs.ssh.startAgent = true;
+
 
   # --------------------------------------------------
   # Hyprland
@@ -229,10 +245,10 @@ in
     qbittorrent
     vesktop
     obsidian
-    firefox
     gnome-text-editor
     veracrypt
     postman
+    android-studio
     yazi
     cava
     lazygit
@@ -242,6 +258,12 @@ in
     btop
     thunderbird
     brave-origin
+    mullvad-browser
+    godot
+    tldr
+    (fortune.override { withOffensive = true; })
+    proton-vpn
+    cowsay
 
     # Luciole (Unstable)
     unstable.luciole
