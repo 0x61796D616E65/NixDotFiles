@@ -64,7 +64,7 @@ Copy Hyprland, Noctalia, and the other application configurations into `~/.confi
 ```bash
 mkdir -p ~/.config
 
-cp -r hypr noctalia foot zsh ~/.config/
+cp -r hypr noctalia foot zsh helix ~/.config/
 ```
 
 Exclude the `screenshots` directory.
