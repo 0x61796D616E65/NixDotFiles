@@ -116,10 +116,10 @@ in
   programs.git = {
   enable = true;
   config = {
-    user.name = "Aymane";
+    user.name = "aymane";
     user.email = "aaymane@proton.me";
     init.defaultBranch = "main";
-    url."git@github.com:".insteadOf = "https://github.com/";
+    url."git@github.com:".pushInsteadOf = "https://github.com/";
   };
 };
 
@@ -264,6 +264,7 @@ in
     (fortune.override { withOffensive = true; })
     proton-vpn
     cowsay
+    python3
 
     # Luciole (Unstable)
     unstable.luciole
