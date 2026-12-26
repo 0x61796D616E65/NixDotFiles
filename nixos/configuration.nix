@@ -60,6 +60,12 @@ in
   };
 
 
+  programs.wireshark = {
+  enable = true;
+  package = pkgs.wireshark;
+  };
+
+
   # --------------------------------------------------
   # Fonts
   # --------------------------------------------------
@@ -104,6 +110,7 @@ in
       "wheel"
       "networkmanager"
       "libvirtd"
+      "wireshark"
     ];
 
     shell = pkgs.zsh;
@@ -265,6 +272,7 @@ in
     proton-vpn
     cowsay
     python3
+    tetris
 
     # Luciole (Unstable)
     unstable.luciole
