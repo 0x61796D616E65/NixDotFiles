@@ -64,10 +64,12 @@ Copy Hyprland, Noctalia, and the other application configurations into `~/.confi
 ```bash
 mkdir -p ~/.config
 
-cp -r hypr noctalia foot zsh helix ~/.config/
+cp -r hypr noctalia foot helix ~/.config/
+
+cp zsh/.zshrc ~/
 ```
 
-Exclude the `screenshots` directory.
+Exclude the `screenshots` and 'wallpapers' directories.
 
 ### 5. Adjust system-specific settings
 
