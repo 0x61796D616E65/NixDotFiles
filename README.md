@@ -69,7 +69,7 @@ cp -r hypr noctalia foot helix ~/.config/
 cp zsh/.zshrc ~/
 ```
 
-Exclude the `screenshots` and 'wallpapers' directories.
+Exclude the `screenshots` and `wallpapers` directories.
 
 ### 5. Adjust system-specific settings
 
