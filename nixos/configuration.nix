@@ -263,7 +263,6 @@ in
     onlyoffice-desktopeditors
     keepassxc
     btop
-    thunderbird
     brave-origin
     mullvad-browser
     godot
@@ -273,6 +272,11 @@ in
     cowsay
     python3
     tetris
+    eza
+    uv
+    burpsuite
+    tree
+    stow
 
     # Luciole (Unstable)
     unstable.luciole
