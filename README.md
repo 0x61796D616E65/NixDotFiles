@@ -16,77 +16,147 @@ A minimal, customized desktop environment built around NixOS, Hyprland, and Noct
 
 ## Setup
 
+| Component | Choice |
+|---|---|
+| OS | NixOS |
+| Window Manager | Hyprland |
+| Desktop Shell | Noctalia |
+| Login Manager | Noctalia Greeter |
+| Terminal | foot |
+| Shell | Zsh |
+| File Manager | Luciole |
+| Text Editor | Helix |
 
-| Component      | Choice           |
-| -------------- | ---------------- |
-| OS             | NixOS            |
-| Window Manager | Hyprland         |
-| Desktop Shell  | Noctalia         |
-| Login Manager  | Noctalia Greeter |
-| Terminal       | foot (obv)       |
-| Shell          | Zsh              |
-| File Manager   | Luciole          |
-| Text Editor    | Helix            |
+## Repository Structure
+
+Each directory inside `dotfiles/` is an independent GNU Stow package.
+
+The directory structure inside each package mirrors its target location in your home directory.
+
+For example:
+
+```text
+dotfiles/
+├── helix/
+│   └── .config/
+│       └── helix/
+│           └── config.toml
+└── wallpapers/
+    └── Documents/
+        └── Wallpapers/
+            ├── wallpaper1.png
+            └── wallpaper2.png
+```
+
+Stow creates symlinks, allowing you to manage your configurations directly from this repository.
 
 ## Installation
 
 ### 1. Install NixOS
 
-Install a minimal NixOS system without a desktop environment.
+Install a minimal NixOS system.
 
-Make sure Git is available, or install it temporarily if necessary.
-
-### 2. Clone this repository
+Make sure Git and GNU Stow are available. You can install them temporarily with:
 
 ```bash
-git clone https://github.com/0x61796D616E65/NixDotFiles/.git
+nix-shell -p git stow
+```
+
+### 2. Clone the repository
+
+```bash
+git clone https://github.com/0x61796D616E65/NixDotFiles.git
 cd NixDotFiles
 ```
 
-### 3. Copy the NixOS configuration
+### 3. Deploy dotfiles with GNU Stow
 
-Back up your existing configuration:
-
-```bash
-sudo cp /etc/nixos/configuration.nix /etc/nixos/configuration.nix.bak
-```
-
-Copy the repository configuration:
+Navigate to the dotfiles directory:
 
 ```bash
-sudo cp configuration.nix /etc/nixos/configuration.nix
+cd dotfiles
 ```
 
-### 4. Copy desktop configurations
+You can deploy individual packages depending on what you want.
 
-Copy Hyprland, Noctalia, and the other application configurations into `~/.config`:
+**Install only Helix:**
 
 ```bash
-mkdir -p ~/.config
-
-cp -r hypr noctalia foot helix ~/.config/
-
-cp zsh/.zshrc ~/
+stow -v -t ~ helix
 ```
 
-Exclude the `screenshots` and `wallpapers` directories.
+**Install only Hyprland:**
 
-### 5. Adjust system-specific settings
+```bash
+stow -v -t ~ hypr
+```
 
-Before rebuilding, review `configuration.nix` and update:
+**Install only Zsh:**
+
+```bash
+stow -v -t ~ zsh
+```
+
+**Install wallpapers:**
+
+```bash
+stow -v -t ~ wallpapers
+```
+
+This creates the wallpapers directory at:
+
+```text
+~/Documents/Wallpapers/
+```
+
+**Install everything, including wallpapers:**
+
+```bash
+stow -v -t ~ */
+```
+
+You don't have to install everything. Pick whichever packages you need.
+
+### 4. Managing packages
+
+GNU Stow makes it easy to manage your configurations.
+
+```bash
+# Preview changes without creating symlinks
+stow -n -v -t ~ helix
+
+# Install a package
+stow -v -t ~ helix
+
+# Remove a package's symlinks
+stow -D -v -t ~ helix
+
+# Recreate package symlinks
+stow -R -v -t ~ helix
+```
+
+**Important:** Back up existing configuration files before deploying packages. Stow will report conflicts rather than overwrite existing files.
+
+### 5. Configure NixOS
+
+The `nixos/` directory contains the system configuration.
+
+Before applying it, review the configuration and adjust:
 
 - Username and home directory.
 - Hardware-specific settings.
 - Disk and bootloader configuration.
 - Machine-specific paths and options.
 
-### 6. Rebuild NixOS
+In particular, do not blindly replace your existing `hardware-configuration.nix` with one from another machine.
+
+After adapting the configuration, rebuild NixOS using:
 
 ```bash
 sudo nixos-rebuild switch
 ```
 
-Reboot to start your new desktop environment:
+Reboot if necessary:
 
 ```bash
 sudo reboot
@@ -98,4 +168,5 @@ sudo reboot
 - Declarative system configuration.
 - Simplicity over unnecessary complexity.
 - Control over application configurations.
+- Symlink-based dotfile management with GNU Stow.
 - Reproducible and maintainable setup.
