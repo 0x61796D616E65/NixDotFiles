@@ -73,7 +73,7 @@ hl.bind(mainMod .. " + code:86", function() zoomfunction(0.3) end, { repeating =
 
 hl.bind(mainMod .. " + Return",     hl.dsp.exec_cmd(launchPrefix .. TERMINAL))
 hl.bind(mainMod .. " + G",          hl.dsp.exec_cmd("zapzap"))
-hl.bind(mainMod .. " + M",          hl.dsp.exec_cmd("spotify-launcher"))
+hl.bind(mainMod .. " + M",          hl.dsp.exec_cmd("spotify"))
 hl.bind(mainMod .. " + O",          hl.dsp.exec_cmd("obsidian"))
 hl.bind(mainMod .. " + D",          hl.dsp.exec_cmd("vesktop"))
 hl.bind(mainMod .. " + E",          hl.dsp.exec_cmd(launchPrefix .. FILE_MANAGER))

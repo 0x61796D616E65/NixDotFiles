@@ -2,7 +2,7 @@
 
 TERMINAL     = "foot"
 FILE_MANAGER = "luciole"
-BROWSER      = "firefox"
+BROWSER      = "flatpak run app.zen_browser.zen"
 EDITOR       = "gnome-text-editor --new-window"
 CALCULATOR   = "gnome-calculator"
 
