@@ -30,6 +30,7 @@ in
   # System
   # --------------------------------------------------
 
+
   networking.hostName = "Minerva";
   networking.networkmanager.enable = true;
   networking.firewall.enable = true;
@@ -172,6 +173,7 @@ in
 
     extraPortals = [
       pkgs.xdg-desktop-portal-hyprland
+      pkgs.xdg-desktop-portal-gtk
     ];
   };
 
@@ -248,6 +250,7 @@ in
     mpv
     zoom-us
     android-tools
+    xwayland-satellite
     gnome-calculator
     qbittorrent
     vesktop
@@ -277,6 +280,10 @@ in
     burpsuite
     tree
     stow
+    frida-tools
+    pipes-rs
+    (cutter.withPlugins ( plugins: [plugins.rz-ghidra] ))
+    blender
 
     # Luciole (Unstable)
     unstable.luciole
@@ -393,7 +400,6 @@ in
   # --------------------------------------------------
 
   nixpkgs.config.allowUnfree = true;
-
 
   # --------------------------------------------------
   # NixOS Version
